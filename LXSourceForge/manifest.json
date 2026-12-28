@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "url": "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/LXSourceForge.exe",
-  "sha256": "8876b79d2981081e3f64a01fb8114a9f0e72d115dbb2f04aaf0894530a4320e0",
-  "notes": "1.0.2：判定/诊断/一键处理反馈增强——未导入显式提示、诊断未勾选自动全选、判定后自动定位详情、新增一键处理；自测对单文件源不再误报；支持把 .js 拖到 exe 或命令行带文件/目录自动导入并判定"
+    "notes":  "1.0.3：合并输出改为洛雪规范头（/** + @name/@description/@version/@author/@homepage）且不再写 UTF-8 BOM，修复合并源导入洛雪提示无效；@version 取源真实版本号；合并块计数修正",
+    "url":  "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/LXSourceForge.exe",
+    "version":  "1.0.3",
+    "sha256":  "f5121afb57c0b19b80e7c942a85915b70010ec78790e46c88c9727161dd36f9d"
 }
