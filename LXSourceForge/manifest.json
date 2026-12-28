@@ -1,0 +1,6 @@
+{
+  "version": "1.0.1",
+  "url": "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/LXSourceForge.exe",
+  "sha256": "5ef8fbcac88b5705df0e3da04bb080b23dc44aaf04fef2e1f4705eb69fb50c6a",
+  "notes": "1.0.1 内置 GitHub 库地址与多源回退；判定支持停用态识别；库/自身更新支持 | 多源"
+}
