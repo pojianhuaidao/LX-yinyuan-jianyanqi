@@ -19,7 +19,8 @@ AIGC:
 | `manifest.json` | 自身更新清单（version / url / sha256） | 设置 → 自身更新地址 |
 | `LXSourceForge.exe` | 主程序 | manifest 的 `url` 指向它 |
 | `libwinpthread-1.dll` | 运行库，必须与 exe 同目录 | — |
-| `merged-source-v1.6.2-lite.js` | 去更新版合并音源（8 个子源合并） | 洛雪「自定义源」导入 |
+| `merged-source-v1.6.3-lite.js` | **当前推荐**：去更新版合并音源，7 源聚合五平台，含出口短片段门禁 | 洛雪「自定义源」导入 |
+| `merged-source-v1.6.2-lite.js` | 旧版（无出口门禁，酷我 320k 可能出 11 秒试听链） | 仅供回退 |
 
 ## 直接可用的地址
 
@@ -35,10 +36,10 @@ https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSour
 https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/manifest.json
 ```
 
-洛雪在线音源导入链接：
+洛雪在线音源导入链接（v1.6.3，推荐）：
 
 ```
-https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-v1.6.2-lite.js
+https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-v1.6.3-lite.js
 ```
 
 国内 raw 打不开时，把域名前缀换成 jsDelivr：
@@ -70,6 +71,15 @@ v1.0.2 变更：未导入时点判定/诊断会明确提示到日志；诊断未
 v1.0.3 变更：**合并输出改为洛雪规范**——头部由 `/*!` 改为 `/**`，补齐 `@description/@author/@homepage`，`@version` 取所并音源的真实版本号（不再是 `lsf-0`），并**去掉 UTF-8 BOM**。原先带 BOM + 头部字段不全的产物，导入洛雪会提示「无效」；此版产物实测可正常导入并初始化。同时修正合并块计数（此前统计会多 1）。
 
 自测校验项已同步升级：输出无 BOM、头部五字段齐全、头部为标准块注释，三项任一不满足即 FAIL。
+
+## 合并音源 v1.6.3-lite（洛雪兼容版）
+
+文件：`merged-source-v1.6.3-lite.js`
+
+- 头部为 `/**` 五字段、**无 UTF-8 BOM**，洛雪可正常导入初始化。
+- 新增**出口短片段门禁**：所有 musicUrl 出链统一按 `max(128KB, 时长秒数 × 3000)` 复核长度，HEAD 无长度时用 `Range: bytes=0-15` 取 `Content-Range` 总长；判定为试听片段即拒绝，交洛雪按分档降级。修复酷我 320k 返回 `car-*.kuwo.cn` 11 秒 / 0.18MB 试听链的问题。
+- 实测（同一首歌，真实 ID 取链 + Range 校验魔数与总长）：网易 FLAC 30.17MB / 320k 10.64MB；QQ FLAC 52.83MB / 320k 10.29MB / 128k 4.12MB；酷我 FLAC 52.83MB / 128k OGG 9.85MB，320k 被门禁拒绝；酷狗 FLAC 30.17MB / 320k 10.29MB / 128k 4.12MB。
+- 已知边界：酷我 320k 上游目前只发试听，故该档会失败并由洛雪降级，属接口能力问题。
 
 ## 注意
 
