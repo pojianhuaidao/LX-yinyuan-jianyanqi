@@ -19,7 +19,8 @@ AIGC:
 | `manifest.json` | 自身更新清单（version / url / sha256） | 设置 → 自身更新地址 |
 | `LXSourceForge.exe` | 主程序 | manifest 的 `url` 指向它 |
 | `libwinpthread-1.dll` | 运行库，必须与 exe 同目录 | — |
-| `merged-source-v1.6.3-lite.js` | **当前推荐**：去更新版合并音源，7 源聚合五平台，含出口短片段门禁 | 洛雪「自定义源」导入 |
+| `merged-source-v1.6.4-lite.js` | **最新**：在 v1.6.3 基础上给酷我档补溯音接口，八档全部实测出链成功 | 洛雪「自定义源」导入 |
+| `merged-source-v1.6.3-lite.js` | 稳定版：去更新版合并音源，7 源聚合五平台，含出口短片段门禁 | 洛雪「自定义源」导入 |
 | `merged-source-v1.6.2-lite.js` | 旧版（无出口门禁，酷我 320k 可能出 11 秒试听链） | 仅供回退 |
 
 ## 直接可用的地址
@@ -36,7 +37,13 @@ https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSour
 https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/manifest.json
 ```
 
-洛雪在线音源导入链接（v1.6.3，推荐）：
+洛雪在线音源导入链接（v1.6.4，最新）：
+
+```
+https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-v1.6.4-lite.js
+```
+
+v1.6.3（稳定版）：
 
 ```
 https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-v1.6.3-lite.js
@@ -57,7 +64,7 @@ exe 内的库地址与自身更新地址已按 `raw|jsDelivr` 双源写死，第
 
 程序会校验 SHA-256，不匹配直接放弃替换，不会装坏文件。
 
-## 使用步骤（v1.0.3）
+## 使用步骤（v1.1.0）
 
 1. 双击 `LXSourceForge.exe`（`libwinpthread-1.dll` 必须同目录）。
 2. 点「导入文件」选单个 `.js`，或「导入目录」批量；也可以直接把 `.js` 拖到 exe 图标上，或用命令行 `LXSourceForge.exe "D:\xxx.js"`，程序会启动后自动导入并判定。
@@ -65,12 +72,22 @@ exe 内的库地址与自身更新地址已按 `raw|jsDelivr` 双源写死，第
 4. 点「诊断存活」：未勾选任何块时会自动全选；结果看列表「存活」列（2xx/206 = 可达，403 = 需鉴权，超时 = 不可达）。
 5. 想一步跑完判定 + 去重 + 诊断，直接点「一键处理」。
 6. 要合并成可用音源文件，点「合并输出」，生成**标准洛雪头部**（`/**` + `@name/@description/@version/@author/@homepage`）且**不带 UTF-8 BOM** 的 `.js`，再到洛雪「自定义源」本地导入。
+7. **联网搜集**（v1.1.0）：从 `library.json` 的 `discover.repos` 仓库树里筛 `.js`，按同名与内容 SHA 去重后下载到 `exe\cache\remote\`，过滤非洛雪 / MusicFree / 插件 / 构建产物，剔除项归档到 `_rejected\`。
+8. **深度实测**（v1.1.0）：调用 `scripts\tester.js`，用真实歌曲 ID + `Range` 总长 + 前 4 字节音频魔数 + 码率门禁判源，结果回填「实测」列；无任何 OK 档的源自动取消勾选，避免把废源合并进成品。
 
 v1.0.2 变更：未导入时点判定/诊断会明确提示到日志；诊断未勾选自动全选；判定后自动定位详情；新增「一键处理」；单文件源自测不再误报「系统段 0 段」；支持启动参数/拖放自动导入。
 
 v1.0.3 变更：**合并输出改为洛雪规范**——头部由 `/*!` 改为 `/**`，补齐 `@description/@author/@homepage`，`@version` 取所并音源的真实版本号（不再是 `lsf-0`），并**去掉 UTF-8 BOM**。原先带 BOM + 头部字段不全的产物，导入洛雪会提示「无效」；此版产物实测可正常导入并初始化。同时修正合并块计数（此前统计会多 1）。
 
 自测校验项已同步升级：输出无 BOM、头部五字段齐全、头部为标准块注释，三项任一不满足即 FAIL。
+
+v1.1.0 变更：
+
+- 新增「联网搜集」：按库里的 `discover.repos` 清单（内置 12 个兜底 + 远程 30 个）抓 GitHub 仓库树筛 `.js`，单次上限 40 文件 / 单仓库 6 文件 / 单文件 900KB；同名与内容 SHA 双重去重，非洛雪 / MusicFree / 插件 / 构建产物一律过滤，剔除项归档 `_rejected\`。
+- 新增「深度实测」：真取链判源，靠 `Range` 总长 + 前 4 字节音频魔数 + 码率门禁识别试听片段与假源；无 OK 档的源自动取消勾选。
+- 「去重」加入后端维度：按 API 后端主机集合判断，重合 ≥ 70% 视为同一壳，保留更能打的（忽略 `github.com`、`raw.githubusercontent.com`、`jsdelivr.net`、`unpkg.com`、`gitee.com`、`lxmusic.cn` 等前端域名）。
+- 命令行补齐：`--fetch "<outdir>" "<report>"`、`--dedup "<srcdir>" "<report>"`、`--deep "<srcdir>" "<jsonl>"`、`--updatelib`、`--exportlib "<dst>"`、`--selftest "" "<report>"`。
+- 凭据读 Windows 凭据管理器（`git:https://pojianhuaidao@github.com`）或 `GITHUB_TOKEN` / `GH_TOKEN`，不写盘、不打印；匿名 API 60 次/小时，带 token 5000 次/小时，命中限速会在日志里明示。
 
 ## 合并音源 v1.6.3-lite（洛雪兼容版）
 
@@ -85,5 +102,6 @@ v1.0.3 变更：**合并输出改为洛雪规范**——头部由 `/*!` 改为 `
 
 - jsDelivr 的 `@main` 有约 12 小时缓存，改完库想立即生效就把 `@main` 换成提交哈希或 tag。
 - raw 路径大小写敏感，目录名保持 `LXSourceForge`。
-- 本目录与仓库根目录的 Python 项目（洛雪音源检验器）互不影响，可独立更新。
+- 本目录（`LXSourceForge/`）只放发布物；源码在 `src/`、文档在 `docs/`、脚本在 `scripts/`、历史合并源在 `sources/`，各自独立更新。
+- 仓库不含 `build-artifacts/`、`candidates/`、`scripts-debug/`，那些是本地实测与调试产物，体积大且随时可重新生成。
 *（内容由AI生成，仅供参考）*
