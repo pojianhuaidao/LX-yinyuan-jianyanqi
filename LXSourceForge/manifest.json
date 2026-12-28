@@ -1,6 +1,6 @@
-{
-    "notes":  "1.0.3：合并输出改为洛雪规范头（/** + @name/@description/@version/@author/@homepage）且不再写 UTF-8 BOM，修复合并源导入洛雪提示无效；@version 取源真实版本号；合并块计数修正",
+﻿{
+    "notes":  "v1.1.0：新增联网搜集（GitHub 多仓库自动抓源）与后端去重；深度实测",
     "url":  "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/LXSourceForge.exe",
-    "version":  "1.0.3",
-    "sha256":  "f5121afb57c0b19b80e7c942a85915b70010ec78790e46c88c9727161dd36f9d"
+    "version":  "1.1.0",
+    "sha256":  "87b4ea64c7e77ed1a92df0f667334fb021fb7ba291e8c0a2b442272c7d9a2cbe"
 }
