@@ -2,7 +2,7 @@
  "schema": 1,
  "name": "聚合音源（LXSourceForge 合并版）",
  "version": "1.8.0-lite",
- "updatedAt": "2027-01-02T10:38:55+08:00",
+ "updatedAt": "2027-01-02T10:41:31+08:00",
  "file": "merged-source-latest.js",
  "url": "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-latest.js|https://cdn.jsdelivr.net/gh/pojianhuaidao/LX-yinyuan-jianyanqi@main/LXSourceForge/merged-source-latest.js",
  "versionedUrl": "https://raw.githubusercontent.com/pojianhuaidao/LX-yinyuan-jianyanqi/main/LXSourceForge/merged-source-v1.8.0-lite.js",
